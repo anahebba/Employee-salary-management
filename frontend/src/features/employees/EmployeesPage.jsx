@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import {
   Alert,
@@ -33,6 +32,7 @@ import MoreVertIcon from '@mui/icons-material/MoreVert';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import PersonOffOutlinedIcon from '@mui/icons-material/PersonOffOutlined';
 import PersonAddAltOutlinedIcon from '@mui/icons-material/PersonAddAltOutlined';
+import AskEmployees from './AskEmployees';
 
 import EmployeeForm from '../../components/employees/EmployeeForm';
 
@@ -50,6 +50,7 @@ export default function EmployeesPage() {
 
   const [search, setSearch] = useState('');
   const [debouncedSearch, setDebouncedSearch] = useState('');
+  const [filters, setFilters] = useState(null);
 
   const [page, setPage] = useState(0);
   const [rowsPerPage, setRowsPerPage] = useState(10);
@@ -76,6 +77,7 @@ export default function EmployeesPage() {
         page,
         size: rowsPerPage,
         search: debouncedSearch.trim() || undefined,
+        ...filters,
       });
 
       setEmployees(data.content);
@@ -100,7 +102,7 @@ export default function EmployeesPage() {
 
   useEffect(() => {
     fetchEmployees();
-  }, [page, rowsPerPage, debouncedSearch]);
+  }, [page, rowsPerPage, debouncedSearch, filters]);
 
   const handleOpenCreateForm = () => {
     setSelectedEmployee(null);
@@ -210,6 +212,13 @@ export default function EmployeesPage() {
       setUpdatingStatus(false);
     }
   };
+  
+  const handleFilters = (newFilters) => {
+    setFilters(newFilters);
+    setSearch('');
+    setDebouncedSearch('');
+    setPage(0);
+  };
 
   const handleSearchChange = (event) => {
     setSearch(event.target.value);
@@ -274,6 +283,7 @@ export default function EmployeesPage() {
           borderRadius: 2,
         }}
       >
+        <AskEmployees filters={filters} onFilters={handleFilters} />
         <TextField
           fullWidth
           size="small"

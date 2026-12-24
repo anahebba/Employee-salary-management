@@ -9,6 +9,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import java.util.List;
 
 /** The only class that knows AI Nexus exists. It names a use case, never a model or a prompt. */
 @Component
