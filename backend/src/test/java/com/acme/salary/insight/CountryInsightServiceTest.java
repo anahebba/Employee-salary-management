@@ -62,6 +62,16 @@ class CountryInsightServiceTest {
     }
 
     @Test
+    void doesNotSendPayDataForAVerySmallCountry() {
+        when(analytics.getPayrollSummary()).thenReturn(List.of(
+                new PayrollSummaryResponse("Japan", "JPY", 4L, new BigDecimal("20000000"))));
+
+        assertThatThrownBy(() -> service.explain("Japan"))
+                .hasMessageContaining("Too few employees");
+        verifyNoInteractions(nexus);
+    }
+
+    @Test
     void doesNotShowACutOffAnswer() {
         when(nexus.execute(any(), any())).thenReturn(new NexusResult("The avera", true));
 

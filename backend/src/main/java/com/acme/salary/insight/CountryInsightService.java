@@ -17,6 +17,7 @@ import org.springframework.web.server.ResponseStatusException;
 public class CountryInsightService {
 
     private static final String USE_CASE = "insights.country_pay";
+    private static final int MINIMUM_GROUP_SIZE = 5;
 
     private final PayrollAnalyticsService analytics;
     private final NexusClient nexus;
@@ -33,6 +34,12 @@ public class CountryInsightService {
                 .filter(row -> row.country().equals(country))
                 .max(Comparator.comparing(PayrollSummaryResponse::employeeCount))
                 .orElseThrow(() -> notFound(country));
+
+        // With very few people, an average can reveal one person's salary
+        if (payroll.employeeCount() < MINIMUM_GROUP_SIZE) {
+            throw new ResponseStatusException(HttpStatus.UNPROCESSABLE_ENTITY,
+                    "Too few employees to summarise");
+        }
 
         SalaryStatisticsResponse stats = analytics.getSalaryStatistics().stream()
                 .filter(row -> row.country().equals(country)
