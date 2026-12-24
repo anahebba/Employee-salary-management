@@ -47,6 +47,8 @@ import {
   getDashboardAnalytics,
 } from '../../api/analytics';
 
+import CountryInsight from './CountryInsight';
+
 const formatNumber = (value) =>
   Number(value || 0).toLocaleString('en-US', {
     maximumFractionDigits: 0,
@@ -824,6 +826,13 @@ export default function DashboardPage() {
                   </BarChart>
                 </ResponsiveContainer>
               </Box>
+            )}
+
+            {selectedStatistics && (
+              <CountryInsight
+                key={activeStatisticsCountry}
+                country={activeStatisticsCountry}
+              />
             )}
           </ChartCard>
         </Grid>
